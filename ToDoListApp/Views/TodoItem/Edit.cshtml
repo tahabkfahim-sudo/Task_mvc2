@@ -1,0 +1,49 @@
+@model TodoItem
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="t-card">
+    <h2>Edit Task</h2>
+
+    <!-- enctype: من غيرها الملف مش هيتبعت مع الفورم -->
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" required />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Deadline" class="form-label"></label>
+            <input asp-for="Deadline" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" required />
+            <span asp-validation-for="Deadline" class="text-danger"></span>
+        </div>
+
+        @if (Model.FilePath != null)
+        {
+            <div class="mb-3">
+                <span class="form-label d-block mb-2">Current File</span>
+                <div class="alert alert-info mb-0">📄 Current file: <a href="~/files/@Model.FilePath" target="_blank">Open / Download</a></div>
+            </div>
+        }
+
+        <div class="mb-3">
+            <label for="file" class="form-label">Upload New File</label>
+            <input type="file" id="file" name="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx,.txt,.zip" />
+            <div class="form-text">Optional, up to 10 MB.</div>
+            @Html.ValidationMessage("file", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

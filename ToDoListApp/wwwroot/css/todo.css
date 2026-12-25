@@ -1,0 +1,29 @@
+/* ===== الشكل زي فيديو التاسك ===== */
+
+/* الخلفية: عندك صورة المهندس؟ حطها في wwwroot/images باسم bg.jpg وغيّر bg.svg هنا */
+body {
+    min-height: 100vh;
+    background: #6d5f58 url("../images/bg.svg") center / cover no-repeat fixed;
+}
+
+/* القائمة اللي فوق */
+.t-nav { background: rgba(255, 255, 255, .92); }
+
+/* الكارت الأبيض الشفاف */
+.t-card {
+    background: rgba(255, 255, 255, .92);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+
+/* الصفحة الرئيسية */
+.t-hero { text-align: center; padding: 5rem 1.5rem; }
+.t-hero h1 { font-size: clamp(2.2rem, 5vw, 3.5rem); font-weight: 700; }
+.t-hero p { max-width: 44rem; margin-left: auto; margin-right: auto; }
+.t-btn-gradient, .t-btn-gradient:hover { color: #fff; background: linear-gradient(90deg, #0d6efd, #6610f2); }
+.t-btn-gradient:hover { filter: brightness(1.1); }
+
+/* الجدول */
+.t-table { background: #fff; vertical-align: middle; }
+.t-table td:nth-child(3), .t-table td:nth-child(5) { white-space: nowrap; }

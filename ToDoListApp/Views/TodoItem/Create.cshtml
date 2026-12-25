@@ -1,0 +1,39 @@
+@model TodoItem
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="t-card">
+    <h2>Create Task</h2>
+
+    <!-- enctype: من غيرها الملف مش هيتبعت مع الفورم -->
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" required />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Deadline" class="form-label"></label>
+            <input asp-for="Deadline" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" required />
+            <span asp-validation-for="Deadline" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="file" class="form-label">File</label>
+            <input type="file" id="file" name="file" class="form-control" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx,.txt,.zip" />
+            <div class="form-text">Optional, up to 10 MB.</div>
+            @Html.ValidationMessage("file", new { @class = "text-danger" })
+        </div>
+
+        <button type="submit" class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>
